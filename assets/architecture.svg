@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="ProofLens Two-Pass Hybrid Architecture Diagram">
+  <rect x="0" y="0" width="1120" height="340" rx="12" fill="#f7f5f0" stroke="#e3dfd7" stroke-width="1.5"/>
+
+  <!-- Top eyebrow -->
+  <text x="36" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="2" fill="#7a7368">TWO-PASS LOCAL-FIRST PIPELINE · ZERO DOCUMENTS LEAVE THE BROWSER IN PASS 1</text>
+
+  <!-- Step 1: Ingest -->
+  <g transform="translate(36, 62)">
+    <rect width="176" height="196" rx="8" fill="#ffffff" stroke="#e3dfd7" stroke-width="1.2"/>
+    <rect x="0" y="0" width="176" height="28" rx="8" fill="#ece8df"/>
+    <rect x="0" y="18" width="176" height="10" fill="#ece8df"/>
+    <text x="14" y="19" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#141413">一 · INGEST</text>
+    <text x="14" y="54" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#141413">Source Docs</text>
+    <text x="14" y="76" font-family="Inter, sans-serif" font-size="11.5" fill="#5c574f">Client-side parsing</text>
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#141413">
+      <rect x="14" y="94" width="66" height="22" rx="4" fill="#f7f5f0" stroke="#e3dfd7"/>
+      <text x="47" y="109" text-anchor="middle">.PDF</text>
+      <rect x="88" y="94" width="74" height="22" rx="4" fill="#f7f5f0" stroke="#e3dfd7"/>
+      <text x="125" y="109" text-anchor="middle">.DOCX</text>
+      <rect x="14" y="124" width="66" height="22" rx="4" fill="#f7f5f0" stroke="#e3dfd7"/>
+      <text x="47" y="139" text-anchor="middle">.MD/.TXT</text>
+      <rect x="88" y="124" width="74" height="22" rx="4" fill="#f7f5f0" stroke="#e3dfd7"/>
+      <text x="125" y="139" text-anchor="middle">.CSV/.JSON</text>
+    </g>
+    <text x="14" y="176" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#7a7368">pdf.js + mammoth</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="212" y1="160" x2="244" y2="160" stroke="#141413" stroke-width="1.4"/>
+  <polygon points="244,155 253,160 244,165" fill="#141413"/>
+
+  <!-- Step 2: NLP Core -->
+  <g transform="translate(256, 62)">
+    <rect width="204" height="196" rx="8" fill="#ffffff" stroke="#e3dfd7" stroke-width="1.2"/>
+    <rect x="0" y="0" width="204" height="28" rx="8" fill="#ece8df"/>
+    <rect x="0" y="18" width="204" height="10" fill="#ece8df"/>
+    <text x="14" y="19" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#141413">二 · INDEX &amp; EXTRACT</text>
+    <text x="14" y="54" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#141413">Local NLP Core</text>
+    <g font-family="Inter, sans-serif" font-size="11.2" fill="#46423c">
+      <text x="14" y="79">• Offset-accurate clauses</text>
+      <text x="14" y="100">• BM25 + bigram index</text>
+      <text x="14" y="121">• 15 risk domain tags</text>
+      <text x="14" y="142">• Money, dates, SLA, law,</text>
+      <text x="23" y="158">durations &amp; sample sizes</text>
+    </g>
+    <text x="14" y="180" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#2f6f5e" font-weight="600">PASS 1 · &lt;15ms LOCAL</text>
+  </g>
+
+  <!-- Arrows 2 -> 3 (split into 3 engines) -->
+  <path d="M460 160 L484 160 L484 94 L504 94" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <path d="M460 160 L504 160" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <path d="M460 160 L484 160 L484 226 L504 226" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <polygon points="504,90 512,94 504,98" fill="#141413"/>
+  <polygon points="504,156 512,160 504,164" fill="#141413"/>
+  <polygon points="504,222 512,226 504,230" fill="#141413"/>
+
+  <!-- Step 3: Three Engines -->
+  <g transform="translate(516, 62)">
+    <rect width="234" height="60" rx="8" fill="#ffffff" stroke="#c43225" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#c43225">CLAIMPROOF</text>
+    <text x="14" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#141413">Verify AI claims + exact span proof</text>
+  </g>
+  <g transform="translate(516, 130)">
+    <rect width="234" height="60" rx="8" fill="#ffffff" stroke="#141413" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#141413">CONFLICTLENS</text>
+    <text x="14" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#141413">Pairwise conflicts + coverage matrix</text>
+  </g>
+  <g transform="translate(516, 198)">
+    <rect width="234" height="60" rx="8" fill="#ffffff" stroke="#2f6f5e" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#2f6f5e">MATTER GRAPH</text>
+    <text x="14" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#141413">Docs ↔ Domains ↔ Findings map</text>
+  </g>
+
+  <!-- Merge arrows -> Step 4 -->
+  <path d="M750 94 L772 94 L772 160 L792 160" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <path d="M750 160 L792 160" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <path d="M750 226 L772 226 L772 160 L792 160" fill="none" stroke="#141413" stroke-width="1.3"/>
+  <polygon points="792,156 800,160 792,164" fill="#141413"/>
+
+  <!-- Step 4: Optional BYOK -->
+  <g transform="translate(804, 62)">
+    <rect width="144" height="196" rx="8" fill="#ffffff" stroke="#c43225" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#c43225">PASS 2 · OPTIONAL</text>
+    <text x="14" y="50" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#141413">BYOK Audit</text>
+    <g font-family="Inter, sans-serif" font-size="10.8" fill="#5c574f">
+      <text x="14" y="76">Gemini · OpenAI</text>
+      <text x="14" y="94">Anthropic Claude</text>
+      <text x="14" y="112">OpenRouter</text>
+      <text x="14" y="130">Ollama / Custom</text>
+    </g>
+    <rect x="14" y="148" width="116" height="32" rx="4" fill="#f8e9e7"/>
+    <text x="72" y="162" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#c43225">NLP vs LLM DELTA</text>
+    <text x="72" y="174" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" fill="#46423c">+ SAFE REWRITE</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="948" y1="160" x2="972" y2="160" stroke="#141413" stroke-width="1.4"/>
+  <polygon points="972,155 980,160 972,165" fill="#141413"/>
+
+  <!-- Step 5: Export -->
+  <g transform="translate(984, 62)">
+    <rect width="100" height="196" rx="8" fill="#141413"/>
+    <text x="50" y="30" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#c43225">OUTPUT</text>
+    <text x="50" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#f7f5f0">Audit</text>
+    <text x="50" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#f7f5f0">Report</text>
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#f7f5f0">
+      <rect x="16" y="96" width="68" height="24" rx="4" fill="#2a2926"/>
+      <text x="50" y="112" text-anchor="middle">.MD</text>
+      <rect x="16" y="128" width="68" height="24" rx="4" fill="#2a2926"/>
+      <text x="50" y="144" text-anchor="middle">.JSON</text>
+      <rect x="16" y="160" width="68" height="24" rx="4" fill="#2a2926"/>
+      <text x="50" y="176" text-anchor="middle">PDF</text>
+    </g>
+  </g>
+
+  <!-- Bottom caption -->
+  <text x="36" y="304" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#7a7368">TRUST SCORE = 0.58 × CLAIM GROUNDING + 0.42 × CORPUS CONSISTENCY  ·  MIT LICENSED</text>
+</svg>

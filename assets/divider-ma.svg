@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 24" width="1120" height="24" role="presentation">
+  <line x1="0" y1="12" x2="532" y2="12" stroke="#e3dfd7" stroke-width="1"/>
+  <rect x="556" y="8" width="8" height="8" transform="rotate(45 560 12)" fill="#c43225"/>
+  <circle cx="543" cy="12" r="2" fill="#d5cfc3"/>
+  <circle cx="577" cy="12" r="2" fill="#d5cfc3"/>
+  <line x1="588" y1="12" x2="1120" y2="12" stroke="#e3dfd7" stroke-width="1"/>
+</svg>
