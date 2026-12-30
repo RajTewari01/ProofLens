@@ -120,17 +120,17 @@ export const REASON_LABELS: Record<ReasonCode, string> = {
   partial_lexical_support: 'Partial overlap',
   entity_match: 'Key values verified',
   number_mismatch: 'Numeric mismatch',
-  money_mismatch: 'Dollar / amount mismatch',
-  duration_mismatch: 'Timeline / duration mismatch',
-  percentage_mismatch: 'Percentage / rate mismatch',
+  money_mismatch: 'Amount mismatch',
+  duration_mismatch: 'Timeline mismatch',
+  percentage_mismatch: 'Rate mismatch',
   date_mismatch: 'Date mismatch',
   sample_size_mismatch: 'Sample size mismatch',
-  polarity_conflict: 'Opposite obligation / negation',
+  polarity_conflict: 'Polarity conflict',
   jurisdiction_mismatch: 'Jurisdiction mismatch',
-  missing_caveat: 'Missing caveat or scope',
-  no_relevant_evidence: 'No supporting evidence',
-  llm_verified: 'BYOK confirmed',
-  llm_refined: 'BYOK refined',
+  missing_caveat: 'Missing caveat',
+  no_relevant_evidence: 'No evidence found',
+  llm_verified: 'AI confirmed',
+  llm_refined: 'AI refined',
 };
 
 export interface EvidenceSpan {
@@ -155,6 +155,16 @@ export interface AtomicClaim {
   citedDocHint?: string;
 }
 
+export interface ModelClaimVote {
+  provider: ByokProvider;
+  providerLabel: string;
+  model: string;
+  verdict: ClaimVerdict;
+  confidence: number;
+  rationale: string;
+  suggestedFix?: string;
+}
+
 export interface ClaimResult {
   claim: AtomicClaim;
   verdict: ClaimVerdict;
@@ -169,6 +179,7 @@ export interface ClaimResult {
   refinedByLlm?: boolean;
   llmRationale?: string;
   llmModel?: string;
+  modelVotes?: ModelClaimVote[];
 }
 
 export type ConflictSeverity = 'critical' | 'high' | 'medium' | 'low';
@@ -205,6 +216,15 @@ export interface ClauseConflictSide {
   highlightValue?: string;
 }
 
+export interface ModelConflictVote {
+  provider: ByokProvider;
+  providerLabel: string;
+  model: string;
+  severity: ConflictSeverity;
+  rationale: string;
+  falsePositive?: boolean;
+}
+
 export interface ConflictFinding {
   id: string;
   type: ConflictType;
@@ -221,6 +241,7 @@ export interface ConflictFinding {
   refinedByLlm?: boolean;
   llmRationale?: string;
   llmModel?: string;
+  modelVotes?: ModelConflictVote[];
 }
 
 export interface DomainCoverageCell {
@@ -232,6 +253,16 @@ export interface DomainCoverageCell {
   conflictCount: number;
 }
 
+export interface ModelRunOutcome {
+  provider: ByokProvider;
+  providerLabel: string;
+  model: string;
+  ok: boolean;
+  latencyMs: number;
+  error?: string;
+  safeRewrite?: string;
+}
+
 export interface AuditSummary {
   matterId: string;
   matterTitle: string;
@@ -241,6 +272,7 @@ export interface AuditSummary {
   llmRuntimeMs?: number;
   llmProvider?: ByokProvider;
   llmModel?: string;
+  modelsUsed?: ModelRunOutcome[];
   docCount: number;
   clauseCount: number;
   entityCount: number;
@@ -278,15 +310,31 @@ export interface MatterPack {
   expectedHighlights?: string[];
 }
 
-export type ByokProvider = 'openai' | 'anthropic' | 'gemini' | 'openrouter' | 'custom';
+export type ByokProvider =
+  | 'gemini'
+  | 'openai'
+  | 'anthropic'
+  | 'openrouter'
+  | 'groq'
+  | 'deepseek'
+  | 'xai'
+  | 'custom';
 
-export interface ByokConfig {
-  enabled: boolean;
+export interface AiProviderSlot {
   provider: ByokProvider;
+  enabled: boolean;
   apiKey: string;
   model: string;
   baseUrl: string;
-  rememberKey: boolean;
+  liveModels: string[];
+  lastTestedOk?: boolean;
+  lastTestMsg?: string;
 }
 
-export type AppView = 'overview' | 'claimproof' | 'conflictlens' | 'documents' | 'graph';
+export interface MultiAiConfig {
+  rememberKeys: boolean;
+  slots: Record<ByokProvider, AiProviderSlot>;
+}
+
+export type AppView = 'audit' | 'sources' | 'aihub';
+export type AuditSubTab = 'claims' | 'conflicts' | 'jury';

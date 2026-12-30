@@ -2,80 +2,64 @@
 
 @theme {
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-serif: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  --bg: #fffdf5;
+  --bg: #faf7f0;
   --bg-elevated: #ffffff;
-  --bg-subtle: #f4efe0;
-  --bg-muted: #e5decb;
-  --border: #111111;
-  --border-strong: #111111;
-  --ink: #111111;
-  --ink-secondary: #2e2d29;
-  --ink-muted: #57534a;
+  --bg-subtle: #f2ede2;
+  --bg-muted: #e5dfd0;
+  --border: #141413;
+  --border-soft: #d7d0c0;
+  --ink: #141413;
+  --ink-secondary: #3f3d38;
+  --ink-muted: #6c685e;
 
-  /* Punchy flat Neo-Brutalist palette */
-  --pop-yellow: #ffe500;
-  --pop-yellow-ink: #111111;
-  --accent: #2ce5b5;
-  --accent-soft: #9ff5dc;
-  --accent-ink: #0a2e25;
-  --warn: #ff9f1c;
-  --warn-soft: #ffd180;
-  --warn-ink: #2b1800;
-  --danger: #ff4d6d;
-  --danger-soft: #ff9eb0;
-  --danger-ink: #2c040c;
-  --info: #5aa9ff;
-  --info-soft: #b8d8ff;
-  --info-ink: #08213d;
-  --pop-purple: #d8b4fe;
-  --neutral-badge: #e6dfd0;
+  /* Balanced Neo-Brutalist accents */
+  --pop-yellow: #ffe600;
+  --accent: #2ee59d;
+  --accent-soft: #ccf7e4;
+  --warn: #ffb020;
+  --warn-soft: #ffe8bd;
+  --danger: #ff5c77;
+  --danger-soft: #ffd6de;
+  --info: #60a5fa;
+  --info-soft: #dbeafe;
+  --neutral-badge: #ebe6da;
 
-  --shadow-color: #111111;
-  --nb-border: 2.5px solid var(--border);
-  --nb-border-thin: 2px solid var(--border);
+  --shadow-color: #141413;
   --shadow-xs: 2px 2px 0 0 var(--shadow-color);
   --shadow-sm: 4px 4px 0 0 var(--shadow-color);
-  --shadow-md: 6px 6px 0 0 var(--shadow-color);
-  --shadow-lg: 8px 8px 0 0 var(--shadow-color);
-  --grid-line: rgba(17, 17, 17, 0.085);
+  --shadow-md: 5px 5px 0 0 var(--shadow-color);
+  --grid-line: rgba(20, 20, 19, 0.055);
 }
 
 .dark {
-  --bg: #121212;
-  --bg-elevated: #1d1d1b;
-  --bg-subtle: #282824;
-  --bg-muted: #35352f;
-  --border: #f5f1e6;
-  --border-strong: #f5f1e6;
-  --ink: #f5f1e6;
-  --ink-secondary: #dcd7c9;
-  --ink-muted: #aba699;
+  --bg: #131312;
+  --bg-elevated: #1c1c1a;
+  --bg-subtle: #252522;
+  --bg-muted: #32322d;
+  --border: #ece7da;
+  --border-soft: #3b3a34;
+  --ink: #f4f0e6;
+  --ink-secondary: #d0cbbd;
+  --ink-muted: #989386;
 
-  --pop-yellow: #ffe500;
-  --pop-yellow-ink: #111111;
-  --accent: #2ce5b5;
-  --accent-soft: #1a5c4b;
-  --accent-ink: #d5fff2;
-  --warn: #ff9f1c;
-  --warn-soft: #6e4105;
-  --warn-ink: #ffe5b8;
-  --danger: #ff4d6d;
-  --danger-soft: #6e1526;
-  --danger-ink: #ffd1db;
-  --info: #5aa9ff;
-  --info-soft: #143d6b;
-  --info-ink: #d6eaff;
-  --pop-purple: #5b2d8a;
-  --neutral-badge: #32312c;
+  --pop-yellow: #ffe600;
+  --accent: #2ee59d;
+  --accent-soft: #124030;
+  --warn: #ffb020;
+  --warn-soft: #4a3207;
+  --danger: #ff5c77;
+  --danger-soft: #4a1520;
+  --info: #60a5fa;
+  --info-soft: #172e52;
+  --neutral-badge: #2c2b27;
 
-  --shadow-color: #f5f1e6;
-  --grid-line: rgba(245, 241, 230, 0.075);
+  --shadow-color: #ece7da;
+  --grid-line: rgba(244, 240, 230, 0.045);
 }
 
 * {
@@ -103,55 +87,54 @@ h3,
 
 ::selection {
   background: var(--pop-yellow);
-  color: #111111;
+  color: #141413;
 }
 
-/* Crisp Neo-Brutalist architectural graph-paper canvas */
+/* Subtle architectural grid */
 .canvas-bg {
   background-color: var(--bg);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-size: 32px 32px;
 }
 
-/* Core Neo-Brutalist primitives */
+/* Refined Neo-Brutalist cards & controls */
 .nb-card {
   background-color: var(--bg-elevated);
-  border: 2.5px solid var(--border);
+  border: 2px solid var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 0px;
+  border-radius: 10px;
 }
 
-.nb-card-lg {
+.nb-card-flat {
   background-color: var(--bg-elevated);
-  border: 3px solid var(--border);
-  box-shadow: var(--shadow-md);
-  border-radius: 0px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
 }
 
 .nb-card-interactive {
   background-color: var(--bg-elevated);
-  border: 2.5px solid var(--border);
+  border: 2px solid var(--border);
   box-shadow: var(--shadow-xs);
-  border-radius: 0px;
-  transition: transform 110ms ease, box-shadow 110ms ease;
+  border-radius: 8px;
+  transition: transform 100ms ease, box-shadow 100ms ease;
 }
 
 .nb-card-interactive:hover {
-  transform: translate(-2px, -2px);
+  transform: translate(-1.5px, -1.5px);
   box-shadow: var(--shadow-sm);
 }
 
 .nb-card-interactive:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 var(--shadow-color);
+  transform: translate(1.5px, 1.5px);
+  box-shadow: none;
 }
 
 .nb-btn {
-  border: 2.5px solid var(--border);
+  border: 2px solid var(--border);
   box-shadow: var(--shadow-xs);
-  border-radius: 0px;
+  border-radius: 8px;
   font-family: var(--font-display);
   font-weight: 700;
   transition: transform 90ms ease, box-shadow 90ms ease;
@@ -159,13 +142,13 @@ h3,
 }
 
 .nb-btn:hover:not(:disabled) {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: var(--shadow-sm);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--shadow-color);
 }
 
 .nb-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 var(--shadow-color);
+  transform: translate(1.5px, 1.5px);
+  box-shadow: none;
 }
 
 .nb-btn:disabled {
@@ -174,8 +157,8 @@ h3,
 }
 
 .nb-input {
-  border: 2.5px solid var(--border);
-  border-radius: 0px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
   background-color: var(--bg-elevated);
   color: var(--ink);
   transition: box-shadow 100ms ease;
@@ -187,65 +170,46 @@ h3,
 }
 
 .nb-badge {
-  border: 2px solid var(--border);
-  border-radius: 0px;
-  box-shadow: 1.5px 1.5px 0 0 var(--shadow-color);
+  border: 1.5px solid #141413;
+  border-radius: 6px;
 }
 
-/* Chunky Neo-Brutalist scrollbars */
+/* Thin clean scrollbars */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-subtle);
-  border-left: 2px solid var(--border);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--pop-yellow);
-  border: 2px solid var(--border);
+  background: var(--border-soft);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--ink-muted);
 }
 
-/* Hard-edged evidence highlight blink */
 @keyframes nbFlash {
   0% {
     box-shadow: 0 0 0 0 var(--pop-yellow);
-    transform: translate(-2px, -2px);
   }
-  55% {
-    box-shadow: 5px 5px 0 0 var(--border);
-    transform: translate(-2px, -2px);
+  50% {
+    box-shadow: 0 0 0 5px var(--pop-yellow);
   }
   100% {
-    box-shadow: 3px 3px 0 0 var(--border);
-    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 0 #141413;
   }
 }
 
 .evidence-pulse {
-  animation: nbFlash 0.65s steps(3, end) 1;
-  box-shadow: 3px 3px 0 0 var(--border);
+  animation: nbFlash 0.7s ease-out 1;
+  box-shadow: 2px 2px 0 0 #141413;
 }
 
-/* Striped Neo-Brutalist ticker divider */
-.nb-stripe-bar {
-  height: 6px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--border),
-    var(--border) 8px,
-    var(--pop-yellow) 8px,
-    var(--pop-yellow) 16px
-  );
-}
-
-/* Print-ready audit report styles */
 @media print {
   header,
   .no-print {
@@ -259,7 +223,7 @@ h3,
   }
 
   .nb-card,
-  .nb-card-lg {
+  .nb-card-flat {
     box-shadow: none !important;
   }
 

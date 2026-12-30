@@ -15,7 +15,7 @@ interface GraphNode {
   sublabel: string;
   x: number;
   y: number;
-  tone: 'doc' | 'domain' | 'conflict' | 'claim_bad' | 'claim_ok';
+  tone: 'doc' | 'domain' | 'conflict' | 'claim_bad';
   targetId?: string;
 }
 
@@ -82,12 +82,12 @@ export function MatterGraphView({
     ];
 
     const maxRows = Math.max(docNodes.length, domainNodes.length, rightItems.length, 3);
-    const totalH = Math.max(480, maxRows * 72 + 84);
+    const totalH = Math.max(460, maxRows * 70 + 80);
 
     const spread = (arr: GraphNode[]) => {
-      const gap = (totalH - 94) / Math.max(1, arr.length);
+      const gap = (totalH - 90) / Math.max(1, arr.length);
       arr.forEach((n, idx) => {
-        n.y = 62 + gap * idx + gap / 2;
+        n.y = 60 + gap * idx + gap / 2;
       });
     };
     spread(docNodes);
@@ -143,128 +143,120 @@ export function MatterGraphView({
 
   const toneColors = (tone: GraphNode['tone']) => {
     if (tone === 'conflict' || tone === 'claim_bad') {
-      return { fill: 'var(--danger)', stroke: '#111111', text: '#111111', sub: '#2b0910' };
+      return { fill: 'var(--danger-soft)', stroke: '#141413', text: '#141413', sub: '#5c1422' };
     }
     if (tone === 'doc') {
-      return { fill: 'var(--accent)', stroke: '#111111', text: '#111111', sub: '#082c23' };
+      return { fill: 'var(--accent-soft)', stroke: '#141413', text: '#141413', sub: '#104a33' };
     }
-    if (tone === 'domain') {
-      return { fill: 'var(--pop-yellow)', stroke: '#111111', text: '#111111', sub: '#3b3500' };
-    }
-    return { fill: 'var(--bg-subtle)', stroke: 'var(--border)', text: 'var(--ink)', sub: 'var(--ink-secondary)' };
+    return { fill: 'var(--bg-subtle)', stroke: '#141413', text: 'var(--ink)', sub: 'var(--ink-muted)' };
   };
 
   return (
-    <div className="space-y-4">
-      <div className="nb-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b-[2.5px]" style={{ borderColor: 'var(--border)' }}>
-          <div>
-            <h2 className="font-display text-xl font-bold uppercase tracking-tight" style={{ color: 'var(--ink)' }}>
-              Matter Knowledge Graph
-            </h2>
-            <p className="text-xs font-medium mt-0.5" style={{ color: 'var(--ink-secondary)' }}>
-              Trace provenance across source documents, risk domains, cross-doc conflicts &amp; flagged AI claims. Hover to isolate edges; click any red node to jump directly.
-            </p>
-          </div>
-          {hoveredNode && hoveredNode.targetId && (
-            <button
-              onClick={() =>
-                hoveredNode.tone === 'conflict'
-                  ? onJumpToConflict(hoveredNode.targetId!)
-                  : onJumpToClaim(hoveredNode.targetId!)
-              }
-              className="nb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase"
-              style={{ backgroundColor: 'var(--pop-yellow)', color: '#111111', borderColor: '#111111' }}
-            >
-              Open Finding <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.6} />
-            </button>
-          )}
+    <div className="nb-card p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2" style={{ borderColor: 'var(--border)' }}>
+        <div>
+          <h2 className="font-display text-lg font-bold" style={{ color: 'var(--ink)' }}>
+            Matter Knowledge Graph
+          </h2>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--ink-secondary)' }}>
+            Hover any node to trace provenance. Click any finding node on the right to jump straight into ClaimProof or ConflictLens.
+          </p>
         </div>
-
-        {nodes.length === 0 ? (
-          <div className="py-16 text-center text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
-            Upload documents and verify claims to populate the interactive Matter Knowledge Graph.
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <svg viewBox={`0 0 1020 ${height}`} className="w-full min-w-[780px] h-auto select-none">
-              <text x="150" y="28" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="var(--ink)" letterSpacing="0.1em">
-                SOURCE DOCUMENTS
-              </text>
-              <text x="505" y="28" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="var(--ink)" letterSpacing="0.1em">
-                RISK DOMAINS
-              </text>
-              <text x="865" y="28" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="var(--ink)" letterSpacing="0.1em">
-                CONFLICTS &amp; FLAGGED CLAIMS
-              </text>
-
-              {/* Bold Neo-Brutalist angular/curved connectors */}
-              {edges.map((e, i) => {
-                const a = nodeMap.get(e.from);
-                const b = nodeMap.get(e.to);
-                if (!a || !b) return null;
-                const startX = a.x + 114;
-                const endX = b.x - 114;
-                const midX = (startX + endX) / 2;
-                const active = !connectedSet || (connectedSet.has(e.from) && connectedSet.has(e.to));
-                const stroke =
-                  e.tone === 'danger' ? 'var(--danger)' : e.tone === 'accent' ? 'var(--accent)' : 'var(--border)';
-                return (
-                  <path
-                    key={i}
-                    d={`M ${startX} ${a.y} L ${midX - 18} ${a.y} L ${midX + 18} ${b.y} L ${endX} ${b.y}`}
-                    fill="none"
-                    stroke={stroke}
-                    strokeWidth={active && connectedSet ? 3 : 2}
-                    strokeOpacity={active ? (connectedSet ? 1 : 0.6) : 0.08}
-                    className="transition-all duration-150"
-                  />
-                );
-              })}
-
-              {/* Hard-shadow square nodes */}
-              {nodes.map((n) => {
-                const style = toneColors(n.tone);
-                const active = !connectedSet || connectedSet.has(n.id);
-                const clickable = Boolean(n.targetId);
-                return (
-                  <g
-                    key={n.id}
-                    transform={`translate(${n.x - 114}, ${n.y - 23})`}
-                    opacity={active ? 1 : 0.2}
-                    style={{ cursor: clickable ? 'pointer' : 'default' }}
-                    onMouseEnter={() => setHoveredNodeId(n.id)}
-                    onMouseLeave={() => setHoveredNodeId(null)}
-                    onClick={() => {
-                      if (!n.targetId) return;
-                      if (n.tone === 'conflict') onJumpToConflict(n.targetId);
-                      else onJumpToClaim(n.targetId);
-                    }}
-                    className="transition-opacity duration-150"
-                  >
-                    {/* Hard offset shadow rect */}
-                    <rect x="4" y="4" width="228" height="46" fill="var(--shadow-color)" />
-                    {/* Main flat card */}
-                    <rect
-                      width="228"
-                      height="46"
-                      fill={style.fill}
-                      stroke={style.stroke}
-                      strokeWidth="2.5"
-                    />
-                    <text x="11" y="20" fontSize="11.5" fontWeight="800" fill={style.text}>
-                      {n.label}
-                    </text>
-                    <text x="11" y="36" fontSize="9.5" fontWeight="700" fill={style.sub} fontFamily="JetBrains Mono, monospace">
-                      {n.sublabel}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+        {hoveredNode && hoveredNode.targetId && (
+          <button
+            onClick={() =>
+              hoveredNode.tone === 'conflict'
+                ? onJumpToConflict(hoveredNode.targetId!)
+                : onJumpToClaim(hoveredNode.targetId!)
+            }
+            className="nb-btn inline-flex items-center gap-1 px-3 py-1.5 text-xs"
+            style={{ backgroundColor: 'var(--pop-yellow)', color: '#141413', borderColor: '#141413' }}
+          >
+            Jump to Finding <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
         )}
       </div>
+
+      {nodes.length === 0 ? (
+        <div className="py-16 text-center text-xs" style={{ color: 'var(--ink-muted)' }}>
+          Upload documents to populate the interactive Matter Knowledge Graph.
+        </div>
+      ) : (
+        <div className="overflow-x-auto">
+          <svg viewBox={`0 0 1020 ${height}`} className="w-full min-w-[780px] h-auto select-none">
+            <text x="150" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink-muted)" letterSpacing="0.08em">
+              SOURCE DOCUMENTS
+            </text>
+            <text x="505" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink-muted)" letterSpacing="0.08em">
+              RISK DOMAINS
+            </text>
+            <text x="865" y="26" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--ink-muted)" letterSpacing="0.08em">
+              CONFLICTS &amp; FLAGGED CLAIMS
+            </text>
+
+            {edges.map((e, i) => {
+              const a = nodeMap.get(e.from);
+              const b = nodeMap.get(e.to);
+              if (!a || !b) return null;
+              const startX = a.x + 114;
+              const endX = b.x - 114;
+              const midX = (startX + endX) / 2;
+              const active = !connectedSet || (connectedSet.has(e.from) && connectedSet.has(e.to));
+              const stroke =
+                e.tone === 'danger' ? 'var(--danger)' : e.tone === 'accent' ? 'var(--accent)' : 'var(--border)';
+              return (
+                <path
+                  key={i}
+                  d={`M ${startX} ${a.y} C ${midX} ${a.y}, ${midX} ${b.y}, ${endX} ${b.y}`}
+                  fill="none"
+                  stroke={stroke}
+                  strokeWidth={active && connectedSet ? 2.5 : 1.5}
+                  strokeOpacity={active ? (connectedSet ? 0.95 : 0.5) : 0.08}
+                  className="transition-all duration-150"
+                />
+              );
+            })}
+
+            {nodes.map((n) => {
+              const style = toneColors(n.tone);
+              const active = !connectedSet || connectedSet.has(n.id);
+              const clickable = Boolean(n.targetId);
+              return (
+                <g
+                  key={n.id}
+                  transform={`translate(${n.x - 114}, ${n.y - 23})`}
+                  opacity={active ? 1 : 0.22}
+                  style={{ cursor: clickable ? 'pointer' : 'default' }}
+                  onMouseEnter={() => setHoveredNodeId(n.id)}
+                  onMouseLeave={() => setHoveredNodeId(null)}
+                  onClick={() => {
+                    if (!n.targetId) return;
+                    if (n.tone === 'conflict') onJumpToConflict(n.targetId);
+                    else onJumpToClaim(n.targetId);
+                  }}
+                  className="transition-opacity duration-150"
+                >
+                  <rect x="3" y="3" width="228" height="46" rx="8" fill="var(--shadow-color)" />
+                  <rect
+                    width="228"
+                    height="46"
+                    rx="8"
+                    fill={style.fill}
+                    stroke={style.stroke}
+                    strokeWidth="2"
+                  />
+                  <text x="12" y="20" fontSize="11.5" fontWeight="700" fill={style.text}>
+                    {n.label}
+                  </text>
+                  <text x="12" y="36" fontSize="9.5" fontWeight="600" fill={style.sub} fontFamily="JetBrains Mono, monospace">
+                    {n.sublabel}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      )}
     </div>
   );
 }

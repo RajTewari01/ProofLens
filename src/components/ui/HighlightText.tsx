@@ -31,11 +31,10 @@ export function HighlightValue({
         part.toLowerCase() === value.trim().toLowerCase() ? (
           <mark
             key={i}
-            className="inline-block px-1.5 py-0 font-mono text-[0.92em] font-extrabold border-2"
+            className="inline-block rounded px-1 py-0 font-mono text-[0.92em] font-bold border border-[#141413]"
             style={{
               backgroundColor: bg,
-              color: '#111111',
-              borderColor: '#111111',
+              color: '#141413',
             }}
           >
             {part}

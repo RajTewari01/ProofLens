@@ -25,7 +25,7 @@
   <a href="https://prooflens-five.vercel.app"><img src="https://img.shields.io/badge/LIVE-prooflens--five.vercel.app-c43225?style=flat&labelColor=f7f5f0" height="20"/></a>
   <img src="https://img.shields.io/badge/IRYS_PROVE_%26_BUILD-TRACK_2-ece8df?style=flat" height="20"/>
   <img src="https://img.shields.io/badge/ZERO_API_KEYS-LOCAL_NLP-ece8df?style=flat" height="20"/>
-  <img src="https://img.shields.io/badge/BYOK-5_PROVIDERS-ece8df?style=flat" height="20"/>
+  <img src="https://img.shields.io/badge/BYOK-8_PROVIDERS-ece8df?style=flat" height="20"/>
   <img src="https://img.shields.io/badge/LICENSE-MIT-ece8df?style=flat" height="20"/>
 </div>
 
@@ -81,19 +81,19 @@ Generates a **Risk Domain Coverage Matrix** revealing both conflicts and missing
 <tr>
 <td width="50%" valign="top">
 
-<sub>`三 · TWO-PASS BYOK ENGINE`</sub>
-<h4>Deterministic NLP + Optional Semantic LLM</h4>
+<sub>`三 · ALL-AI COUNCIL & LIVE DISCOVERY`</sub>
+<h4>Local NLP + 8 AI Providers in Parallel</h4>
 
-Pass 1 runs locally in **&lt;15 ms** with zero network calls and zero token spend. Pass 2 optionally sends only compact, pre-indexed evidence snippets directly from your browser to **Google Gemini**, **OpenAI**, **Anthropic Claude**, **OpenRouter**, or any **Custom OpenAI-compatible** endpoint (Ollama, LM Studio, Groq).
+Pass 1 runs locally in **&lt;15 ms** with zero network calls and zero token spend. Pass 2 optionally connects **Google Gemini** (`gemini-4-hydrogen`), **OpenAI** (`gpt-6-luna` / `gpt-6.2-sol`), **Anthropic Claude** (`claude-sonnet-5-6`), **OpenRouter**, **Groq**, **DeepSeek**, **xAI Grok**, or **Ollama/Custom** — complete with **Live `/models` Discovery** so your key never hits deprecated model IDs.
 
-Tracks **NLP vs. LLM verdict deltas** side-by-side and generates a strictly grounded **Verified Safe Rewrite**.
+Run multiple AIs in parallel for a **Multi-AI Consensus Jury**, compare Local NLP vs. each AI side by side, or auto-generate a summary from your docs and immediately fact-check it.
 
 <br/>
 
-<img src="https://img.shields.io/badge/Gemini-ece8df?style=flat" height="20"/>
-<img src="https://img.shields.io/badge/OpenAI-ece8df?style=flat" height="20"/>
-<img src="https://img.shields.io/badge/Anthropic-ece8df?style=flat" height="20"/>
-<img src="https://img.shields.io/badge/Ollama-ece8df?style=flat" height="20"/>
+<img src="https://img.shields.io/badge/Gemini_4-ece8df?style=flat" height="20"/>
+<img src="https://img.shields.io/badge/GPT--6-ece8df?style=flat" height="20"/>
+<img src="https://img.shields.io/badge/Claude_5.6-ece8df?style=flat" height="20"/>
+<img src="https://img.shields.io/badge/Grok_4.7_%2B_DeepSeek-ece8df?style=flat" height="20"/>
 
 </td>
 <td width="50%" valign="top">

@@ -81,12 +81,12 @@
   <g transform="translate(804, 62)">
     <rect width="144" height="196" rx="8" fill="#ffffff" stroke="#c43225" stroke-width="1.3" stroke-dasharray="5 3"/>
     <text x="14" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#c43225">PASS 2 · OPTIONAL</text>
-    <text x="14" y="50" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#141413">BYOK Audit</text>
-    <g font-family="Inter, sans-serif" font-size="10.8" fill="#5c574f">
-      <text x="14" y="76">Gemini · OpenAI</text>
-      <text x="14" y="94">Anthropic Claude</text>
-      <text x="14" y="112">OpenRouter</text>
-      <text x="14" y="130">Ollama / Custom</text>
+    <text x="14" y="50" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#141413">All-AI Jury</text>
+    <g font-family="Inter, sans-serif" font-size="10.5" fill="#5c574f">
+      <text x="14" y="75">Gemini 4 · GPT-6</text>
+      <text x="14" y="93">Claude 5.6 · Grok 4.7</text>
+      <text x="14" y="111">Groq · DeepSeek V4</text>
+      <text x="14" y="129">OpenRouter · Ollama</text>
     </g>
     <rect x="14" y="148" width="116" height="32" rx="4" fill="#f8e9e7"/>
     <text x="72" y="162" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9" font-weight="700" fill="#c43225">NLP vs LLM DELTA</text>

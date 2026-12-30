@@ -1,20 +1,18 @@
 import { useState, useRef, useEffect } from 'react';
 import {
+  Bot,
   ChevronDown,
-  Cpu,
   Download,
   FileText,
-  GitCompareArrows,
-  LayoutDashboard,
+  FolderGit2,
   Moon,
-  Network,
   Plus,
   Printer,
   ShieldCheck,
   Sparkles,
   Sun,
 } from 'lucide-react';
-import type { AppView, ByokConfig, MatterPack } from '../types';
+import type { AppView, MatterPack } from '../types';
 
 interface HeaderProps {
   activeView: AppView;
@@ -23,16 +21,14 @@ interface HeaderProps {
   activeMatterId: string;
   onSelectMatter: (id: string) => void;
   onNewMatter: () => void;
-  byokConfig: ByokConfig;
+  readyAiCount: number;
   engineMode: 'nlp' | 'hybrid';
-  onOpenByok: () => void;
   onExportMarkdown: () => void;
   onExportJson: () => void;
   onPrint: () => void;
   dark: boolean;
   onToggleDark: () => void;
-  claimIssueCount: number;
-  conflictCount: number;
+  issueBadge: number;
 }
 
 export function Header({
@@ -42,16 +38,14 @@ export function Header({
   activeMatterId,
   onSelectMatter,
   onNewMatter,
-  byokConfig,
+  readyAiCount,
   engineMode,
-  onOpenByok,
   onExportMarkdown,
   onExportJson,
   onPrint,
   dark,
   onToggleDark,
-  claimIssueCount,
-  conflictCount,
+  issueBadge,
 }: HeaderProps) {
   const [exportOpen, setExportOpen] = useState(false);
   const [matterOpen, setMatterOpen] = useState(false);
@@ -69,112 +63,104 @@ export function Header({
 
   const activeMatter = matters.find((m) => m.id === activeMatterId) ?? matters[0];
 
-  const tabs: Array<{ id: AppView; label: string; Icon: typeof LayoutDashboard; badge?: number }> = [
-    { id: 'overview', label: 'Overview', Icon: LayoutDashboard },
-    { id: 'claimproof', label: 'ClaimProof', Icon: ShieldCheck, badge: claimIssueCount > 0 ? claimIssueCount : undefined },
-    { id: 'conflictlens', label: 'ConflictLens', Icon: GitCompareArrows, badge: conflictCount > 0 ? conflictCount : undefined },
-    { id: 'documents', label: 'Documents', Icon: FileText },
-    { id: 'graph', label: 'Matter Graph', Icon: Network },
+  const tabs: Array<{ id: AppView; label: string; Icon: typeof ShieldCheck; badge?: string | number; accent?: string }> = [
+    { id: 'audit', label: 'Audit Workspace', Icon: ShieldCheck, badge: issueBadge > 0 ? issueBadge : undefined },
+    { id: 'sources', label: 'Sources & Graph', Icon: FolderGit2, badge: activeMatter?.documents.length },
+    {
+      id: 'aihub',
+      label: 'All AI Hub',
+      Icon: Bot,
+      badge: readyAiCount > 0 ? `${readyAiCount} ON` : 'BYOK',
+      accent: readyAiCount > 0 ? 'var(--accent)' : 'var(--pop-yellow)',
+    },
   ];
 
   return (
     <header
-      className="sticky top-0 z-30 border-b-[3px]"
+      className="sticky top-0 z-30 border-b-2"
       style={{
         backgroundColor: 'var(--bg-elevated)',
         borderColor: 'var(--border)',
       }}
     >
-      <div className="nb-stripe-bar" />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-        {/* Top Row */}
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-3">
           {/* Brand + Matter Switcher */}
           <div className="flex items-center gap-3 min-w-0">
             <button
-              onClick={() => onChangeView('overview')}
+              onClick={() => onChangeView('audit')}
               className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
             >
               <span
-                className="flex h-9 w-9 items-center justify-center border-[2.5px] transition-transform group-hover:-rotate-6"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border-2 transition-transform group-hover:-rotate-3"
                 style={{
                   backgroundColor: 'var(--pop-yellow)',
-                  borderColor: '#111111',
-                  color: '#111111',
-                  boxShadow: '2.5px 2.5px 0 0 var(--shadow-color)',
+                  borderColor: '#141413',
+                  color: '#141413',
+                  boxShadow: '2px 2px 0 0 var(--shadow-color)',
                 }}
               >
-                <ShieldCheck className="h-5 w-5" strokeWidth={2.6} />
+                <ShieldCheck className="h-5 w-5" strokeWidth={2.5} />
               </span>
-              <span className="font-display text-[22px] font-bold uppercase tracking-tight leading-none" style={{ color: 'var(--ink)' }}>
-                Proof<span className="px-1 ml-0.5 border-2" style={{ backgroundColor: 'var(--accent)', color: '#111111', borderColor: '#111111' }}>Lens</span>
+              <span className="font-display text-xl font-bold tracking-tight" style={{ color: 'var(--ink)' }}>
+                ProofLens
               </span>
             </button>
 
-            <div ref={matterRef} className="relative min-w-0 hidden md:block ml-2">
+            {/* Sample / Custom Matter Picker */}
+            <div ref={matterRef} className="relative min-w-0 hidden md:block ml-1">
               <button
                 onClick={() => setMatterOpen((o) => !o)}
-                className="nb-btn flex items-center gap-2 px-3 py-1.5 text-left text-xs max-w-[300px]"
-                style={{
-                  backgroundColor: 'var(--bg-subtle)',
-                  color: 'var(--ink)',
-                }}
+                className="nb-btn flex items-center gap-2 px-3 py-1.5 text-xs max-w-[300px]"
+                style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink)' }}
               >
-                <span className="truncate">{activeMatter?.title ?? 'Select Matter'}</span>
-                <ChevronDown className="h-3.5 w-3.5 shrink-0" strokeWidth={2.6} />
+                <span className="truncate font-semibold">{activeMatter?.title ?? 'Select Matter'}</span>
+                <ChevronDown className="h-3.5 w-3.5 shrink-0" />
               </button>
 
               {matterOpen && (
-                <div
-                  className="nb-card absolute left-0 mt-2 w-[360px] p-2 z-50"
-                  style={{ backgroundColor: 'var(--bg-elevated)' }}
-                >
-                  <div className="px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--ink-muted)' }}>
-                    Sample &amp; Active Matters
+                <div className="nb-card absolute left-0 mt-2 w-[360px] p-2 z-50 space-y-1">
+                  <div className="px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                    Switch Sample or Custom Matter
                   </div>
-                  <div className="space-y-1.5 mt-1">
-                    {matters.map((m) => (
+                  {matters.map((m) => {
+                    const isCur = m.id === activeMatterId;
+                    return (
                       <button
                         key={m.id}
                         onClick={() => {
                           onSelectMatter(m.id);
                           setMatterOpen(false);
                         }}
-                        className="w-full border-2 px-2.5 py-2 text-left transition cursor-pointer"
+                        className="w-full rounded-md border-2 px-2.5 py-2 text-left transition cursor-pointer"
                         style={{
-                          borderColor: m.id === activeMatterId ? 'var(--border)' : 'transparent',
-                          backgroundColor: m.id === activeMatterId ? 'var(--pop-yellow)' : 'transparent',
-                          color: m.id === activeMatterId ? '#111111' : 'var(--ink)',
+                          borderColor: isCur ? '#141413' : 'transparent',
+                          backgroundColor: isCur ? 'var(--pop-yellow)' : 'transparent',
+                          color: isCur ? '#141413' : 'var(--ink)',
                         }}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-bold truncate">{m.title}</span>
                           <span
-                            className="font-mono text-[10px] font-bold shrink-0 px-1.5 py-0.5 border-2"
-                            style={{
-                              backgroundColor: 'var(--bg-elevated)',
-                              borderColor: 'var(--border)',
-                              color: 'var(--ink)',
-                            }}
+                            className="font-mono text-[10px] font-bold shrink-0 px-1.5 py-0.5 rounded border"
+                            style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)', color: 'var(--ink)' }}
                           >
-                            {m.documents.length} DOCS
+                            {m.documents.length} docs
                           </span>
                         </div>
-                        <div className="font-mono text-[10px] uppercase mt-0.5 opacity-80 truncate">
-                          {m.category}
-                        </div>
+                        <div className="font-mono text-[10px] uppercase opacity-75 mt-0.5">{m.category}</div>
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
                   <button
                     onClick={() => {
                       onNewMatter();
                       setMatterOpen(false);
                     }}
-                    className="nb-btn mt-2 flex w-full items-center justify-center gap-2 px-3 py-2 text-xs uppercase tracking-wide"
-                    style={{ backgroundColor: 'var(--accent)', color: '#111111' }}
+                    className="nb-btn mt-1 flex w-full items-center justify-center gap-1.5 px-3 py-2 text-xs"
+                    style={{ backgroundColor: 'var(--accent)', color: '#141413', borderColor: '#141413' }}
                   >
-                    <Plus className="h-4 w-4" strokeWidth={2.6} />
+                    <Plus className="h-3.5 w-3.5" />
                     New Custom Matter
                   </button>
                 </div>
@@ -182,66 +168,85 @@ export function Header({
             </div>
           </div>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Center 3-Tab Switcher (Desktop) */}
+          <nav className="hidden lg:flex items-center gap-2">
+            {tabs.map(({ id, label, Icon, badge, accent }) => {
+              const active = activeView === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => onChangeView(id)}
+                  className="inline-flex items-center gap-2 rounded-lg border-2 px-3.5 py-1.5 font-display text-xs font-bold transition cursor-pointer whitespace-nowrap"
+                  style={{
+                    borderColor: active ? 'var(--border)' : 'transparent',
+                    backgroundColor: active ? 'var(--pop-yellow)' : 'transparent',
+                    color: active ? '#141413' : 'var(--ink-secondary)',
+                    boxShadow: active ? '2px 2px 0 0 var(--shadow-color)' : 'none',
+                  }}
+                >
+                  <Icon className="h-3.5 w-3.5" strokeWidth={2.4} />
+                  {label}
+                  {badge !== undefined && (
+                    <span
+                      className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none border"
+                      style={{
+                        backgroundColor: accent ?? 'var(--bg-subtle)',
+                        borderColor: '#141413',
+                        color: accent ? '#141413' : 'var(--ink)',
+                      }}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right Utilities */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={onOpenByok}
-              className="nb-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] uppercase tracking-wide"
+              onClick={() => onChangeView('aihub')}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 font-mono text-[11px] font-bold cursor-pointer"
               style={{
-                backgroundColor: engineMode === 'hybrid' ? 'var(--info)' : 'var(--pop-yellow)',
-                color: '#111111',
-                borderColor: '#111111',
+                backgroundColor: engineMode === 'hybrid' ? 'var(--info)' : 'var(--bg-subtle)',
+                borderColor: 'var(--border)',
+                color: engineMode === 'hybrid' ? '#141413' : 'var(--ink)',
               }}
-              title="Configure Bring Your Own Key (Gemini, OpenAI, Anthropic, OpenRouter, Ollama)"
+              title="Open All AI Hub to configure Gemini, OpenAI, Claude, OpenRouter, Groq, DeepSeek, Grok, or Ollama"
             >
-              {engineMode === 'hybrid' ? <Sparkles className="h-3.5 w-3.5" strokeWidth={2.5} /> : <Cpu className="h-3.5 w-3.5" strokeWidth={2.5} />}
-              <span className="hidden lg:inline">
-                {engineMode === 'hybrid'
-                  ? `HYBRID · ${byokConfig.model}`
-                  : byokConfig.enabled && byokConfig.apiKey
-                    ? 'BYOK READY'
-                    : 'LOCAL NLP · BYOK'}
-              </span>
-              <span className="lg:hidden">{engineMode === 'hybrid' ? 'HYBRID' : 'BYOK'}</span>
+              <Sparkles className="h-3.5 w-3.5" />
+              {engineMode === 'hybrid' ? 'MULTI-AI ON' : readyAiCount > 0 ? `${readyAiCount} AI READY` : 'NLP MODE'}
             </button>
 
             <div ref={exportRef} className="relative">
               <button
                 onClick={() => setExportOpen((o) => !o)}
-                className="nb-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] uppercase tracking-wide"
-                style={{
-                  backgroundColor: 'var(--bg-elevated)',
-                  color: 'var(--ink)',
-                }}
+                className="nb-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs"
+                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--ink)' }}
               >
-                <Download className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Export</span>
               </button>
               {exportOpen && (
-                <div
-                  className="nb-card absolute right-0 mt-2 w-52 p-1.5 z-50 space-y-1"
-                  style={{ backgroundColor: 'var(--bg-elevated)' }}
-                >
+                <div className="nb-card absolute right-0 mt-2 w-48 p-1.5 z-50 space-y-1">
                   <button
                     onClick={() => { onExportMarkdown(); setExportOpen(false); }}
-                    className="flex w-full items-center gap-2 px-2.5 py-2 text-xs font-bold cursor-pointer hover:bg-[#FFE500] hover:text-[#111111]"
-                    style={{ color: 'var(--ink)' }}
+                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs font-semibold cursor-pointer hover:bg-[#FFE600] hover:text-[#141413]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     Markdown (.md)
                   </button>
                   <button
                     onClick={() => { onExportJson(); setExportOpen(false); }}
-                    className="flex w-full items-center gap-2 px-2.5 py-2 text-xs font-bold cursor-pointer hover:bg-[#FFE500] hover:text-[#111111]"
-                    style={{ color: 'var(--ink)' }}
+                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs font-semibold cursor-pointer hover:bg-[#FFE600] hover:text-[#141413]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     JSON (.json)
                   </button>
                   <button
                     onClick={() => { onPrint(); setExportOpen(false); }}
-                    className="flex w-full items-center gap-2 px-2.5 py-2 text-xs font-bold cursor-pointer hover:bg-[#FFE500] hover:text-[#111111]"
-                    style={{ color: 'var(--ink)' }}
+                    className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs font-semibold cursor-pointer hover:bg-[#FFE600] hover:text-[#141413]"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     Print / Save PDF
@@ -253,48 +258,35 @@ export function Header({
             <button
               onClick={onToggleDark}
               aria-label="Toggle theme"
-              className="nb-btn flex h-9 w-9 items-center justify-center"
+              className="nb-btn flex h-8 w-8 items-center justify-center"
               style={{
                 backgroundColor: dark ? 'var(--pop-yellow)' : 'var(--bg-subtle)',
-                color: dark ? '#111111' : 'var(--ink)',
+                color: dark ? '#141413' : 'var(--ink)',
               }}
             >
-              {dark ? <Sun className="h-4 w-4" strokeWidth={2.5} /> : <Moon className="h-4 w-4" strokeWidth={2.5} />}
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs — bold chunky folder tabs */}
-        <nav className="flex items-end gap-2 overflow-x-auto pb-3 pt-1">
+        {/* Mobile / Tablet Nav */}
+        <nav className="flex lg:hidden items-center gap-2 pb-2.5 overflow-x-auto">
           {tabs.map(({ id, label, Icon, badge }) => {
             const active = activeView === id;
             return (
               <button
                 key={id}
                 onClick={() => onChangeView(id)}
-                className="inline-flex items-center gap-1.5 border-[2.5px] px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wide transition whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border-2 px-3 py-1.5 font-display text-xs font-bold whitespace-nowrap cursor-pointer"
                 style={{
                   borderColor: 'var(--border)',
-                  backgroundColor: active ? 'var(--ink)' : 'var(--bg-subtle)',
-                  color: active ? 'var(--bg-elevated)' : 'var(--ink)',
-                  boxShadow: active ? 'none' : '2px 2px 0 0 var(--shadow-color)',
-                  transform: active ? 'translate(2px, 2px)' : 'none',
+                  backgroundColor: active ? 'var(--pop-yellow)' : 'var(--bg-subtle)',
+                  color: active ? '#141413' : 'var(--ink)',
                 }}
               >
-                <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <Icon className="h-3.5 w-3.5" />
                 {label}
-                {badge !== undefined && (
-                  <span
-                    className="px-1.5 py-0.5 font-mono text-[10px] font-extrabold leading-none border-2"
-                    style={{
-                      backgroundColor: 'var(--danger)',
-                      borderColor: '#111111',
-                      color: '#111111',
-                    }}
-                  >
-                    {badge}
-                  </span>
-                )}
+                {badge !== undefined && <span className="font-mono text-[10px]">({badge})</span>}
               </button>
             );
           })}

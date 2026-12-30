@@ -2,29 +2,40 @@ import { useEffect, useMemo, useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { EMPTY_CUSTOM_MATTER, SAMPLE_MATTERS } from './data/samples';
 import { runLocalAnalysis } from './lib/nlp';
-import { runHybridAudit } from './lib/byok/hybridAudit';
-import { loadSavedByokConfig, persistByokConfig } from './lib/byok/providers';
+import { generateAiSummaryFromMatter, runMultiAiAudit } from './lib/byok/hybridAudit';
+import {
+  isSlotReady,
+  loadSavedMultiAiConfig,
+  persistMultiAiConfig,
+  PROVIDER_ORDER,
+} from './lib/byok/providers';
 import { buildMarkdownReport, downloadFile } from './lib/exportReport';
-import type { AnalysisResult, AppView, ByokConfig, MatterPack, SourceDocument } from './types';
+import type {
+  AiProviderSlot,
+  AnalysisResult,
+  AppView,
+  AuditSubTab,
+  MatterPack,
+  MultiAiConfig,
+  SourceDocument,
+} from './types';
 import { Header } from './components/Header';
-import { ByokDrawer } from './components/ByokDrawer';
-import { OverviewView } from './components/OverviewView';
-import { ClaimProofView } from './components/ClaimProofView';
-import { ConflictLensView } from './components/ConflictLensView';
-import { DocumentsView } from './components/DocumentsView';
-import { MatterGraphView } from './components/MatterGraphView';
+import { AuditWorkspaceView } from './components/AuditWorkspaceView';
+import { SourcesGraphView } from './components/SourcesGraphView';
+import { AllAiHubView } from './components/AllAiHubView';
 
 export default function App() {
   const [matters, setMatters] = useState<MatterPack[]>(() => SAMPLE_MATTERS);
   const [activeMatterId, setActiveMatterId] = useState<string>(SAMPLE_MATTERS[0].id);
-  const [activeView, setActiveView] = useState<AppView>('overview');
+  const [activeView, setActiveView] = useState<AppView>('audit');
+  const [auditSubTab, setAuditSubTab] = useState<AuditSubTab>('claims');
   const [selectedClaimId, setSelectedClaimId] = useState<string | null>(null);
   const [selectedConflictId, setSelectedConflictId] = useState<string | null>(null);
 
-  const [byokOpen, setByokOpen] = useState(false);
-  const [byokConfig, setByokConfig] = useState<ByokConfig>(() => loadSavedByokConfig());
+  const [aiConfig, setAiConfig] = useState<MultiAiConfig>(() => loadSavedMultiAiConfig());
   const [hybridOverride, setHybridOverride] = useState<{ matterSignature: string; result: AnalysisResult } | null>(null);
-  const [runningHybrid, setRunningHybrid] = useState(false);
+  const [runningAi, setRunningAi] = useState(false);
+  const [generatingDraft, setGeneratingDraft] = useState(false);
   const [llmError, setLlmError] = useState<string | undefined>(undefined);
 
   const [dark, setDark] = useState<boolean>(() => {
@@ -45,24 +56,27 @@ export default function App() {
   }, [dark]);
 
   useEffect(() => {
-    persistByokConfig(byokConfig);
-  }, [byokConfig]);
+    persistMultiAiConfig(aiConfig);
+  }, [aiConfig]);
 
   const activeMatter = useMemo(
     () => matters.find((m) => m.id === activeMatterId) ?? matters[0],
     [matters, activeMatterId]
   );
 
-  // Signature changes whenever docs or AI response change so stale BYOK results don't linger
+  const readySlots = useMemo(
+    () => PROVIDER_ORDER.map((id) => aiConfig.slots[id]).filter(isSlotReady),
+    [aiConfig]
+  );
+
   const matterSignature = useMemo(() => {
     const docHash = activeMatter.documents.map((d) => `${d.id}:${d.content.length}`).join('|');
     return `${activeMatter.id}::${docHash}::${activeMatter.aiResponse.length}`;
   }, [activeMatter]);
 
-  // Pass 1: Always run instant deterministic local NLP
+  // Pass 1: Instant deterministic client-side NLP
   const localResult = useMemo(() => runLocalAnalysis(activeMatter), [activeMatter]);
 
-  // Use Pass 2 hybrid result only when it matches the current matter state
   const activeResult =
     hybridOverride && hybridOverride.matterSignature === matterSignature
       ? hybridOverride.result
@@ -91,7 +105,7 @@ export default function App() {
     setSelectedClaimId(null);
     setSelectedConflictId(null);
     setLlmError(undefined);
-    setActiveView('documents');
+    setActiveView('sources');
   };
 
   const handleAddDocument = (doc: SourceDocument) => {
@@ -102,24 +116,54 @@ export default function App() {
     updateActiveMatter((m) => ({ ...m, documents: m.documents.filter((d) => d.id !== docId) }));
   };
 
-  const handleRunHybrid = async () => {
-    setRunningHybrid(true);
+  const handleRunAllAis = async () => {
+    if (readySlots.length === 0) {
+      setActiveView('aihub');
+      return;
+    }
+    setRunningAi(true);
     setLlmError(undefined);
     try {
-      const hybrid = await runHybridAudit(localResult, byokConfig, activeMatter.aiResponse);
+      const hybrid = await runMultiAiAudit(localResult, readySlots, activeMatter.aiResponse);
       setHybridOverride({ matterSignature, result: hybrid });
-      setByokOpen(false);
+      setActiveView('audit');
+      if (readySlots.length > 1) setAuditSubTab('jury');
     } catch (err) {
-      setLlmError(err instanceof Error ? err.message : 'BYOK audit failed.');
+      setLlmError(err instanceof Error ? err.message : 'Multi-AI audit failed.');
     } finally {
-      setRunningHybrid(false);
+      setRunningAi(false);
     }
   };
 
-  const slug = activeMatter.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'prooflens-audit';
+  const handleGenerateAiDraft = async (slot: AiProviderSlot) => {
+    setGeneratingDraft(true);
+    setLlmError(undefined);
+    try {
+      const generated = await generateAiSummaryFromMatter(slot, activeMatter);
+      updateActiveMatter((m) => ({
+        ...m,
+        aiResponseTitle: `Live Summary by ${slot.model}`,
+        aiResponse: generated,
+      }));
+      setAuditSubTab('claims');
+    } catch (err) {
+      setLlmError(err instanceof Error ? err.message : 'Failed to generate AI summary.');
+    } finally {
+      setGeneratingDraft(false);
+    }
+  };
 
-  const claimIssueCount =
-    activeResult.summary.claimCounts.contradicted + activeResult.summary.claimCounts.unsupported;
+  const slug =
+    activeMatter.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 48) || 'prooflens-audit';
+
+  const issueBadge =
+    activeResult.summary.claimCounts.contradicted +
+    activeResult.summary.claimCounts.unsupported +
+    activeResult.conflicts.length;
 
   return (
     <div className="min-h-screen canvas-bg flex flex-col">
@@ -130,9 +174,8 @@ export default function App() {
         activeMatterId={activeMatter.id}
         onSelectMatter={handleSelectMatter}
         onNewMatter={handleNewMatter}
-        byokConfig={byokConfig}
+        readyAiCount={readySlots.length}
         engineMode={activeResult.summary.engineMode}
-        onOpenByok={() => setByokOpen(true)}
         onExportMarkdown={() =>
           downloadFile(buildMarkdownReport(activeResult), `${slug}-audit.md`, 'text/markdown;charset=utf-8')
         }
@@ -142,126 +185,111 @@ export default function App() {
         onPrint={() => window.print()}
         dark={dark}
         onToggleDark={() => setDark((d) => !d)}
-        claimIssueCount={claimIssueCount}
-        conflictCount={activeResult.conflicts.length}
+        issueBadge={issueBadge}
       />
 
-      {runningHybrid && (
+      {runningAi && (
         <div
-          className="border-b-[3px] px-4 py-2 text-center font-mono text-xs font-bold uppercase flex items-center justify-center gap-2"
-          style={{ backgroundColor: 'var(--info)', borderColor: '#111111', color: '#111111' }}
+          className="border-b-2 px-4 py-2 text-center font-mono text-xs font-bold flex items-center justify-center gap-2"
+          style={{ backgroundColor: 'var(--info)', borderColor: '#141413', color: '#141413' }}
         >
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          Running Pass-2 semantic audit with {byokConfig.model}…
+          Running parallel audit across {readySlots.length} AI provider{readySlots.length === 1 ? '' : 's'}…
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-6">
-        {activeView === 'overview' && (
-          <OverviewView
-            matter={activeMatter}
-            result={activeResult}
-            onNavigate={setActiveView}
-            onSelectClaim={(id) => {
-              setSelectedClaimId(id);
-              setActiveView('claimproof');
-            }}
-            onSelectConflict={(id) => {
-              setSelectedConflictId(id);
-              setActiveView('conflictlens');
-            }}
-            onOpenByok={() => setByokOpen(true)}
-            onNewMatter={handleNewMatter}
-          />
-        )}
+      {llmError && activeView !== 'aihub' && (
+        <div
+          className="border-b-2 px-4 py-2 text-center text-xs font-semibold"
+          style={{ backgroundColor: 'var(--danger-soft)', borderColor: 'var(--border)', color: 'var(--ink)' }}
+        >
+          AI fallback note: {llmError}
+        </div>
+      )}
 
-        {activeView === 'claimproof' && (
-          <ClaimProofView
+      <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 sm:px-6 py-6">
+        {activeView === 'audit' && (
+          <AuditWorkspaceView
             matter={activeMatter}
             result={activeResult}
+            subTab={auditSubTab}
+            onChangeSubTab={setAuditSubTab}
             selectedClaimId={selectedClaimId}
             onSelectClaim={setSelectedClaimId}
+            selectedConflictId={selectedConflictId}
+            onSelectConflict={setSelectedConflictId}
             onUpdateAiResponse={(text) =>
               updateActiveMatter((m) => ({ ...m, aiResponse: text }))
             }
-            onOpenByok={() => setByokOpen(true)}
+            readySlots={readySlots}
+            runningAi={runningAi}
+            generatingDraft={generatingDraft}
+            onRunAllAis={() => void handleRunAllAis()}
+            onGenerateAiDraft={(slot) => void handleGenerateAiDraft(slot)}
+            onOpenAiHub={() => setActiveView('aihub')}
+            onOpenSources={() => setActiveView('sources')}
           />
         )}
 
-        {activeView === 'conflictlens' && (
-          <ConflictLensView
-            result={activeResult}
-            selectedConflictId={selectedConflictId}
-            onSelectConflict={setSelectedConflictId}
-          />
-        )}
-
-        {activeView === 'documents' && (
-          <DocumentsView
+        {activeView === 'sources' && (
+          <SourcesGraphView
             matter={activeMatter}
             result={activeResult}
             onUpdateTitle={(title) => updateActiveMatter((m) => ({ ...m, title }))}
             onAddDocument={handleAddDocument}
             onRemoveDocument={handleRemoveDocument}
-          />
-        )}
-
-        {activeView === 'graph' && (
-          <MatterGraphView
-            result={activeResult}
             onJumpToClaim={(id) => {
               setSelectedClaimId(id);
-              setActiveView('claimproof');
+              setAuditSubTab('claims');
+              setActiveView('audit');
             }}
             onJumpToConflict={(id) => {
               setSelectedConflictId(id);
-              setActiveView('conflictlens');
+              setAuditSubTab('conflicts');
+              setActiveView('audit');
             }}
+          />
+        )}
+
+        {activeView === 'aihub' && (
+          <AllAiHubView
+            config={aiConfig}
+            onChange={setAiConfig}
+            onRunAllAis={() => void handleRunAllAis()}
+            onResetToNlp={() => {
+              setHybridOverride(null);
+              setLlmError(undefined);
+              setActiveView('audit');
+            }}
+            runningAi={runningAi}
+            engineMode={activeResult.summary.engineMode}
+            llmError={llmError}
           />
         )}
       </main>
 
       <footer
-        className="border-t-[3px] py-4 px-4 sm:px-6 no-print"
-        style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)', color: 'var(--ink)' }}
+        className="border-t-2 py-3.5 px-4 sm:px-6 no-print"
+        style={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)', color: 'var(--ink-muted)' }}
       >
-        <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase">
+        <div className="mx-auto max-w-[1380px] flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px]">
           <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.5 border-2" style={{ backgroundColor: 'var(--pop-yellow)', borderColor: '#111111', color: '#111111' }}>
-              ProofLens
-            </span>
-            <span className="opacity-75">Local-First NLP + BYOK Workbench</span>
+            <span className="font-bold" style={{ color: 'var(--ink)' }}>ProofLens</span>
+            <span>·</span>
+            <span>Local NLP + Multi-AI Verification Workbench</span>
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setByokOpen(true)}
-              className="inline-flex items-center gap-1 cursor-pointer underline underline-offset-2"
+              onClick={() => setActiveView('aihub')}
+              className="inline-flex items-center gap-1 cursor-pointer hover:underline"
               style={{ color: 'var(--ink)' }}
             >
               <Sparkles className="h-3 w-3" />
-              Keys Stay In Browser
+              All 8 AI Providers Supported (Live /models)
             </button>
-            <span className="px-1.5 py-0.5 border-2" style={{ backgroundColor: 'var(--accent)', borderColor: '#111111', color: '#111111' }}>
-              IRYS Prove &amp; Build
-            </span>
           </div>
         </div>
       </footer>
-
-      <ByokDrawer
-        open={byokOpen}
-        onClose={() => setByokOpen(false)}
-        config={byokConfig}
-        onChange={setByokConfig}
-        onRunHybrid={() => void handleRunHybrid()}
-        onResetToNlp={() => {
-          setHybridOverride(null);
-          setByokOpen(false);
-        }}
-        runningHybrid={runningHybrid}
-        engineMode={activeResult.summary.engineMode}
-        llmError={llmError}
-      />
     </div>
   );
 }

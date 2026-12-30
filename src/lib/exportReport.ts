@@ -11,6 +11,9 @@ export function buildMarkdownReport(result: AnalysisResult): string {
   lines.push(`- **Generated:** ${new Date(summary.analyzedAt).toLocaleString()}`);
   lines.push(`- **Engine Mode:** ${summary.engineMode === 'hybrid' ? `Hybrid (Local NLP + ${summary.llmProvider} / ${summary.llmModel})` : 'Local Client-Side NLP (Zero-Key)'}`);
   lines.push(`- **Runtime:** NLP ${summary.nlpRuntimeMs} ms${summary.llmRuntimeMs ? ` · BYOK ${summary.llmRuntimeMs} ms` : ''}`);
+  if (summary.modelsUsed && summary.modelsUsed.length > 0) {
+    lines.push(`- **Models Audited:** ${summary.modelsUsed.map((m) => `${m.providerLabel} (${m.model}, ${m.ok ? `${m.latencyMs}ms` : 'ERR'})`).join(' · ')}`);
+  }
   lines.push(`- **Corpus:** ${summary.docCount} documents · ${summary.clauseCount} indexed clauses · ${summary.entityCount} extracted entities`);
   lines.push('');
   lines.push('## Executive Scorecard');
