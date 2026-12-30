@@ -16,12 +16,14 @@
 <!-- ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  ACTION DOCK  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ -->
 
 <div align="center">
+  <a href="https://prooflens-five.vercel.app"><img src="./assets/btn-live.svg" alt="Live Demo — prooflens-five.vercel.app" height="40"/></a>&nbsp;
   <a href="#〇五--quick-start"><img src="./assets/btn-quickstart.svg" alt="Quick Start" height="40"/></a>&nbsp;
   <a href="#〇二--architecture"><img src="./assets/btn-architecture.svg" alt="Architecture" height="40"/></a>&nbsp;
   <a href="./LICENSE"><img src="./assets/btn-license.svg" alt="MIT License" height="40"/></a>&nbsp;
   <a href="https://github.com/RajTewari01"><img src="./assets/btn-author.svg" alt="Author — @RajTewari01" height="40"/></a>
   <br/><br/>
-  <img src="https://img.shields.io/badge/IRYS_PROVE_%26_BUILD-TRACK_2-c43225?style=flat&labelColor=f7f5f0" height="20"/>
+  <a href="https://prooflens-five.vercel.app"><img src="https://img.shields.io/badge/LIVE-prooflens--five.vercel.app-c43225?style=flat&labelColor=f7f5f0" height="20"/></a>
+  <img src="https://img.shields.io/badge/IRYS_PROVE_%26_BUILD-TRACK_2-ece8df?style=flat" height="20"/>
   <img src="https://img.shields.io/badge/ZERO_API_KEYS-LOCAL_NLP-ece8df?style=flat" height="20"/>
   <img src="https://img.shields.io/badge/BYOK-5_PROVIDERS-ece8df?style=flat" height="20"/>
   <img src="https://img.shields.io/badge/LICENSE-MIT-ece8df?style=flat" height="20"/>
@@ -251,6 +253,7 @@ npm run dev     # Starts local dev server
 <div align="center">
 
 <sub>
+  <a href="https://prooflens-five.vercel.app">Live App</a> &nbsp;·&nbsp;
   <a href="./LICENSE">MIT License</a> &nbsp;·&nbsp;
   <a href="https://github.com/RajTewari01">GitHub (@RajTewari01)</a> &nbsp;·&nbsp;
   <a href="https://biswadeep.vercel.app">Portfolio</a> &nbsp;·&nbsp;
