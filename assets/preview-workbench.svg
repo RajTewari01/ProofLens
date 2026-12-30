@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="ProofLens Interactive Workbench Preview">
+  <defs>
+    <pattern id="gridPreview" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#141413" stroke-width="0.4" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Washi Editorial Frame -->
+  <rect x="0" y="0" width="1120" height="420" rx="14" fill="#f7f5f0" stroke="#e3dfd7" stroke-width="1.5"/>
+  <rect x="18" y="18" width="1084" height="384" rx="10" fill="#faf7f0" stroke="#141413" stroke-width="2"/>
+  <rect x="18" y="18" width="1084" height="384" rx="10" fill="url(#gridPreview)"/>
+
+  <!-- Top App Chrome Bar -->
+  <rect x="18" y="18" width="1084" height="44" rx="10" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+  <rect x="18" y="48" width="1084" height="14" fill="#ffffff"/>
+  <line x1="18" y1="62" x2="1102" y2="62" stroke="#141413" stroke-width="2"/>
+
+  <!-- Brand & 3 Tabs inside preview -->
+  <rect x="34" y="29" width="22" height="22" rx="4" fill="#ffe600" stroke="#141413" stroke-width="1.8"/>
+  <text x="45" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#141413">P</text>
+  <text x="65" y="45" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#141413">ProofLens</text>
+
+  <!-- Active Tab Pill -->
+  <rect x="320" y="28" width="132" height="25" rx="6" fill="#ffe600" stroke="#141413" stroke-width="1.6"/>
+  <text x="386" y="44.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#141413">Audit Workspace</text>
+  <text x="486" y="44.5" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#5c574f">Sources &amp; Graph</text>
+  <rect x="598" y="28" width="108" height="25" rx="6" fill="#f2ede2" stroke="#141413" stroke-width="1.4"/>
+  <text x="652" y="44.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#141413">All AI Hub (8)</text>
+
+  <!-- Right Live Pill -->
+  <rect x="946" y="29" width="136" height="24" rx="6" fill="#2ee59d" stroke="#141413" stroke-width="1.6"/>
+  <text x="1014" y="45" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">LOCAL NLP · 9ms</text>
+
+  <!-- KPI Row (3 Cards) -->
+  <g transform="translate(36, 78)">
+    <!-- KPI 1 -->
+    <rect x="3" y="3" width="330" height="66" rx="8" fill="#141413"/>
+    <rect x="0" y="0" width="330" height="66" rx="8" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+    <text x="14" y="22" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#6c685e">COMPOSITE TRUST</text>
+    <text x="14" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#3f3d38">58% grounding + 42% consistency</text>
+    <rect x="266" y="12" width="48" height="42" rx="6" fill="#ff5c77" stroke="#141413" stroke-width="1.8"/>
+    <text x="290" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="800" fill="#141413">26</text>
+
+    <!-- KPI 2 -->
+    <rect x="359" y="3" width="330" height="66" rx="8" fill="#141413"/>
+    <rect x="356" y="0" width="330" height="66" rx="8" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+    <text x="370" y="22" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#6c685e">CLAIM GROUNDING</text>
+    <text x="370" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#3f3d38">3 ok · 4 contradicted · 2 unsupported</text>
+    <rect x="622" y="12" width="48" height="42" rx="6" fill="#ff5c77" stroke="#141413" stroke-width="1.8"/>
+    <text x="646" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="800" fill="#141413">33</text>
+
+    <!-- KPI 3 -->
+    <rect x="715" y="3" width="330" height="66" rx="8" fill="#141413"/>
+    <rect x="712" y="0" width="330" height="66" rx="8" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+    <text x="726" y="22" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#6c685e">DOC CONSISTENCY</text>
+    <text x="726" y="44" font-family="Inter, sans-serif" font-size="11.5" fill="#3f3d38">5 critical · 3 high · 1 medium</text>
+    <rect x="978" y="12" width="48" height="42" rx="6" fill="#ffe600" stroke="#141413" stroke-width="1.8"/>
+    <text x="1002" y="38" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="800" fill="#141413">17</text>
+  </g>
+
+  <!-- Split Workbench Left: ClaimProof Cards -->
+  <g transform="translate(36, 164)">
+    <!-- Card 1: Contradicted -->
+    <rect x="3" y="3" width="504" height="102" rx="8" fill="#141413"/>
+    <rect x="0" y="0" width="504" height="102" rx="8" fill="#f2ede2" stroke="#141413" stroke-width="2"/>
+    <rect x="14" y="12" width="98" height="20" rx="5" fill="#ff5c77" stroke="#141413" stroke-width="1.5"/>
+    <text x="63" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800" fill="#141413">CONTRADICTED</text>
+    <rect x="120" y="12" width="112" height="20" rx="5" fill="#ffe600" stroke="#141413" stroke-width="1.5"/>
+    <text x="176" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" fill="#141413">NLP → AI JURY</text>
+    <text x="490" y="26" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">87%</text>
+    <text x="14" y="50" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#141413">Under the MSA, liability is capped at $500,000 for general claims.</text>
+    <text x="14" y="70" font-family="Inter, sans-serif" font-size="11" fill="#3f3d38">Contradicted by MSA §5: Claim states $500,000 vs. source $250,000.</text>
+    <rect x="14" y="78" width="110" height="16" rx="4" fill="#ffffff" stroke="#d7d0c0"/>
+    <text x="69" y="90" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#3f3d38">AMOUNT MISMATCH</text>
+
+    <!-- Card 2: Contradicted Duration -->
+    <rect x="3" y="116" width="504" height="102" rx="8" fill="#141413"/>
+    <rect x="0" y="113" width="504" height="102" rx="8" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+    <rect x="14" y="125" width="98" height="20" rx="5" fill="#ff5c77" stroke="#141413" stroke-width="1.5"/>
+    <text x="63" y="139" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800" fill="#141413">CONTRADICTED</text>
+    <text x="490" y="139" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">83%</text>
+    <text x="14" y="163" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#141413">Nimbus Cloud must notify Acme within 24 hours of a breach.</text>
+    <text x="14" y="183" font-family="Inter, sans-serif" font-size="11" fill="#3f3d38">DPA specifies 48 hours; MSA §7 specifies 72 hours (cross-doc conflict).</text>
+    <rect x="14" y="191" width="122" height="16" rx="4" fill="#ffffff" stroke="#d7d0c0"/>
+    <text x="75" y="203" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#3f3d38">TIMELINE MISMATCH</text>
+  </g>
+
+  <!-- Split Workbench Right: Live Citation Viewer + Highlight -->
+  <g transform="translate(562, 164)">
+    <rect x="3" y="3" width="518" height="215" rx="8" fill="#141413"/>
+    <rect x="0" y="0" width="518" height="215" rx="8" fill="#ffffff" stroke="#141413" stroke-width="2"/>
+
+    <!-- Doc Tabs -->
+    <rect x="0" y="0" width="518" height="32" rx="8" fill="#f2ede2"/>
+    <rect x="0" y="18" width="518" height="14" fill="#f2ede2"/>
+    <line x1="0" y1="32" x2="518" y2="32" stroke="#141413" stroke-width="1.8"/>
+    <rect x="10" y="6" width="184" height="20" rx="5" fill="#ffe600" stroke="#141413" stroke-width="1.5"/>
+    <text x="102" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#141413">Master Services Agreement</text>
+    <text x="242" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#5c574f">Order Form</text>
+    <text x="318" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#5c574f">DPA</text>
+
+    <!-- Match Banner -->
+    <rect x="0" y="32" width="518" height="24" fill="#ffd6de"/>
+    <line x1="0" y1="56" x2="518" y2="56" stroke="#141413" stroke-width="1.5"/>
+    <text x="14" y="48" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">Matched: 5. Limitation of Liability</text>
+    <text x="504" y="48" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">BM25 78%</text>
+
+    <!-- Source Excerpt + Highlighted Span -->
+    <text x="16" y="82" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#141413">5. Limitation of Liability</text>
+    <text x="16" y="104" font-family="Inter, sans-serif" font-size="11.2" fill="#3f3d38">Except for indemnification obligations and willful misconduct,</text>
+    <rect x="14" y="113" width="468" height="22" rx="4" fill="#ff5c77" stroke="#141413" stroke-width="1.4"/>
+    <text x="20" y="128" font-family="Inter, sans-serif" font-size="11.2" font-weight="700" fill="#141413">each party's maximum aggregate liability shall not exceed $250,000 in total.</text>
+    <text x="16" y="152" font-family="Inter, sans-serif" font-size="11.2" fill="#3f3d38">In no event shall either party be liable for consequential damages.</text>
+
+    <!-- Bottom Conflict Comparison Strip -->
+    <rect x="14" y="168" width="490" height="34" rx="6" fill="#faf7f0" stroke="#141413" stroke-width="1.5"/>
+    <text x="26" y="189" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#141413">CONFLICTLENS:</text>
+    <text x="122" y="189" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#c43225">MSA $250k ≠ Order Form $1M ≠ DPA $500k</text>
+  </g>
+</svg>
